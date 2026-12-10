@@ -1,0 +1,13 @@
+{
+  "id": "com.kazyuzya.kazyuwheel",
+  "sizeBytes": 501404,
+  "files": [
+    "README.md",
+    "assets/appbanner.jpg",
+    "icon.ico",
+    "index.html",
+    "logo.jpg",
+    "main.js",
+    "manifest.json"
+  ]
+}

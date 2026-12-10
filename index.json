@@ -10,6 +10,16 @@
     "description": "<p>This is a development test application for a pokemon showdown app on the future.</p>"
   },
   {
+    "id": "com.kazyuzya.kazyuwheel",
+    "name": "kazyuwheel",
+    "version": "1.0.0",
+    "owner": "e02da56d0d060c36bb74a54ec67fcb1beb1039d2903b0efd14260163b982724a",
+    "updated_at": "2026-12-10T16:02:33Z",
+    "entry": "index.html",
+    "logo": "assets/appbanner.jpg",
+    "description": "<p>wheel fortuneg</p>"
+  },
+  {
     "id": "com.laun8der.citadelportalsupport",
     "name": "Citadel Portal Support",
     "version": "1.0.0",

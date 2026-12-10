@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Колесо Рандомайзер</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body{
+    min-height:100vh;
+    min-height:100dvh; 
+    background: radial-gradient(circle at top,#1e293b,#020617 70%);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding: 10px; 
+    overflow-x: hidden;
+}
+
+body.light{
+    background: radial-gradient(circle at top,#f8fafc,#e2e8f0 70%);
+    color:#0f172a;
+}
+
+body.light .panel{
+    background: rgba(255,255,255,.85);
+    border:1px solid rgba(0,0,0,.08);
+    color:#0f172a;
+}
+
+body.light .panel h2{
+    color:#2563eb;
+}
+
+body.light input[type="text"]{
+    background:white;
+    color:#0f172a;
+    border:1px solid #cbd5e1;
+}
+
+body.light canvas{
+    filter: drop-shadow(0 0 25px rgba(37,99,235,.25));
+}
+
+body.light #winner{
+    color:#2563eb;
+}
+
+#themeBtn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    padding:0;
+    margin:0;
+    background: linear-gradient(135deg, #334155, #0f172a);
+    box-shadow: 0 0 15px rgba(56,189,248,.5);
+    z-index:100;
+}
+
+body.light #themeBtn{
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    box-shadow: 0 0 20px rgba(250,204,21,.6);
+}
+
+.container{
+    display:flex;
+    flex-direction:row;
+    gap:50px;
+    justify-content:center;
+    align-items:center;
+    transition:0.7s ease;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.panel{
+    width:330px;
+    max-height: 85vh;
+    overflow-y: auto; 
+    background: rgba(15,23,42,.85);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:25px;
+    box-shadow: 0 0 30px rgba(0,0,0,.5);
+}
+
+.panel::-webkit-scrollbar { width: 8px; }
+.panel::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+.panel h2{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+.item{
+    display:flex;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.item input[type="text"]{
+    flex:1;
+    background:#020617;
+    color:white;
+    border:1px solid #334155;
+    border-radius:10px;
+    padding:10px;
+    outline:none;
+    min-width: 0;
+}
+
+.item input[type="text"]:focus{
+    border-color:#38bdf8;
+}
+
+.item input[type="color"]{
+    width:45px;
+    height:38px;
+    border:none;
+    cursor:pointer;
+    background:none;
+    padding: 0;
+}
+
+.delete-btn{
+    width:40px;
+    min-width:40px;
+    height:40px;
+    margin-top:0;
+    padding:0;
+    border:none;
+    border-radius:10px;
+    background:#ef4444;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:none;
+}
+
+.delete-btn:hover{
+    transform:none;
+    background:#dc2626;
+}
+
+button{
+    width:100%;
+    margin-top:12px;
+    padding:13px;
+    border-radius:12px;
+    border:none;
+    cursor:pointer;
+    color:white;
+    font-size:16px;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    box-shadow: 0 0 15px rgba(14,165,233,.4);
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow: 0 0 25px rgba(14,165,233,.8);
+}
+
+.canvas-box{
+    position:relative;
+    width:550px;
+    height:550px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.8s ease;
+}
+
+canvas{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    filter: drop-shadow(0 0 25px rgba(56,189,248,.35));
+}
+
+.pointer{
+    position:absolute;
+    top:-25px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-top:50px solid #f43f5e;
+    filter: drop-shadow(0 0 10px #f43f5e);
+    z-index:10;
+}
+
+#winner{
+    position:absolute;
+    bottom:-45px;
+    width:100%;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+body.focus-mode .container{
+    position:fixed;
+    top:0; left:0;
+    width:100vw; height:100vh;
+    display:block;
+    z-index:50;
+}
+
+body.focus-mode .canvas-box{
+    position:fixed;
+    top:50%; left:50%;
+    transform:translate(-50%, -50%);
+    z-index:50;
+}
+
+body.focus-mode .panel,
+body.focus-mode #themeBtn{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.panel, #themeBtn{
+    transition:0.5s ease;
+}
+
+body.focus-mode #winner{
+    bottom:-80px;
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+    .container {
+        flex-direction: column; 
+        gap: 20px; 
+        padding-top: 60px; 
+    }
+    
+    .canvas-box {
+        order: 1; 
+        width: 90vw; 
+        height: 90vw; 
+        max-width: 500px;
+        max-height: 500px;
+        margin-top: 10px;
+    }
+
+    .panel {
+        order: 2; 
+        width: 90vw;
+        max-width: 500px;
+        max-height: none; 
+        margin-top: 50px; /* Опускаем меню ниже */
+    }
+    
+    #winner {
+        bottom: -40px; 
+        font-size: 20px;
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .container {
+        flex-direction: row; 
+        gap: 20px;
+        padding-top: 0;
+    }
+
+    .canvas-box {
+        order: 2; 
+        width: 85vh; 
+        height: 85vh;
+        max-width: 400px;
+        max-height: 400px;
+    }
+
+    .panel {
+        order: 1; 
+        width: 300px; 
+        max-height: 85vh; 
+        padding: 15px;
+    }
+    
+    .panel h2 { font-size: 20px; margin-bottom: 10px; }
+    .item { margin-bottom: 8px; }
+    button { padding: 10px; font-size: 14px; margin-top: 8px; }
+    
+    #themeBtn {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+        top: 10px;
+        left: 10px;
+    }
+    
+    #winner {
+        bottom: -35px;
+        font-size: 18px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<button id="themeBtn" onclick="toggleTheme()" title="Сменить тему">
+🌙
+</button>
+    
+<div class="container">
+
+<div class="panel">
+
+<h2>Сектора</h2>
+
+<div id="items"></div>
+
+<button onclick="spin()">Крутить</button>
+
+<button onclick="addItem()">Добавить сектор</button>
+
+<button onclick="resetWheel()">Сбросить сектора</button>
+
+</div>
+
+<div class="canvas-box">
+
+<div class="pointer"></div>
+<canvas id="wheel"></canvas>
+<div id="winner"></div>
+
+</div>
+
+</div>
+
+<img id="centerImage" src="logo.jpg" style="display:none;">
+
+<script>
+
+const canvas=document.getElementById("wheel");
+const ctx=canvas.getContext("2d");
+const centerImage = document.getElementById("centerImage");
+
+let rotation=0;
+let spinning=false;
+let logicalCanvasSize = 0; 
+
+// --- ЗВУКОВЫЕ ЭФФЕКТЫ ---
+let audioCtx;
+function initAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+function playTick() {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.05);
+}
+function playWinSound() {
+    if (!audioCtx) return;
+    const notes = [523.25, 659.25, 783.99, 1046.50]; 
+    notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.1);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime + i * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.1 + 0.6);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + i * 0.1);
+        osc.stop(audioCtx.currentTime + i * 0.1 + 0.6);
+    });
+}
+
+// --- НОВАЯ УМНАЯ ФУНКЦИЯ ПЕРЕНОСА ТЕКСТА ---
+function getLines(ctx, text, maxWidth) {
+    const paragraphs = text.split('\n');
+    const finalLines = [];
+    
+    paragraphs.forEach(paragraph => {
+        const words = paragraph.split(" ");
+        let currentLine = "";
+
+        words.forEach(word => {
+            const testLine = currentLine ? currentLine + " " + word : word;
+            const metrics = ctx.measureText(testLine);
+            
+            if (metrics.width > maxWidth && currentLine) {
+                finalLines.push(currentLine);
+                currentLine = word;
+            } else if (metrics.width > maxWidth && !currentLine) {
+                // Если слово слишком длинное (без пробелов), разбиваем по буквам
+                let brokenWord = "";
+                for (let i=0; i<word.length; i++) {
+                    const testChar = brokenWord + word[i];
+                    if (ctx.measureText(testChar).width > maxWidth && brokenWord) {
+                        finalLines.push(brokenWord);
+                        brokenWord = word[i];
+                    } else {
+                        brokenWord = testChar;
+                    }
+                }
+                currentLine = brokenWord;
+            } else {
+                currentLine = testLine;
+            }
+        });
+        if (currentLine) finalLines.push(currentLine);
+    });
+    return finalLines;
+}
+
+const itemsDiv=document.getElementById("items");
+
+function addItem(name="",color=randomColor()){
+    const div=document.createElement("div");
+    div.className="item";
+    div.innerHTML=`
+    <input type="text" placeholder="Название" value="${name}">
+    <input type="color" value="${color}">
+    <button class="delete-btn" onclick="removeItem(this)">✕</button>
+    `;
+    itemsDiv.appendChild(div);
+}
+
+function removeItem(button){
+    const items = document.querySelectorAll(".item");
+    if(items.length <= 2){
+        alert("Нужно минимум 2 сектора");
+        return;
+    }
+    button.parentElement.remove();
+    saveItems();
+    drawWheel();
+}
+
+function randomColor(){
+    return "#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");
+}
+
+loadItems();
+
+if(!localStorage.getItem("wheelSectors")){
+    [
+        ["Красный","#ef4444"],["Синий","#3b82f6"],["Зелёный","#22c55e"],
+        ["Жёлтый","#facc15"],["Фиолетовый","#a855f7"],["Оранжевый","#f97316"]
+    ].forEach(x=>addItem(x[0],x[1]));
+    saveItems();
+}
+
+function getItems(){
+    return [...document.querySelectorAll(".item")].map(i=>({
+        name:i.children[0].value || "Без имени",
+        color:i.children[1].value
+    }));
+}
+
+function saveItems(){
+    const data = getItems();
+    localStorage.setItem("wheelSectors", JSON.stringify(data));
+}
+
+function loadItems(){
+    const saved = localStorage.getItem("wheelSectors");
+    if(saved){
+        const sectors = JSON.parse(saved);
+        itemsDiv.innerHTML = "";
+        sectors.forEach(item=>{
+            addItem(item.name, item.color);
+        });
+    }
+}
+
+itemsDiv.addEventListener("input",()=>{
+    saveItems();
+    drawWheel();
+});
+
+// --- ОТРИСОВКА КОЛЕСА ---
+function drawWheel(){
+    const sectors = getItems();
+    
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const dpr = window.devicePixelRatio || 1;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, logicalCanvasSize, logicalCanvasSize);
+    
+    const radius = logicalCanvasSize / 2 - 15;
+    const angle = 2 * Math.PI / sectors.length;
+
+    ctx.save();
+    ctx.translate(logicalCanvasSize / 2, logicalCanvasSize / 2);
+    ctx.rotate(rotation);
+
+    for(let i=0; i<sectors.length; i++){
+        // Сектор
+        ctx.beginPath();
+        ctx.moveTo(0,0);
+        ctx.arc(0, 0, radius, i*angle, (i+1)*angle);
+        ctx.fillStyle=sectors[i].color;
+        ctx.fill();
+        ctx.strokeStyle="#fff";
+        ctx.lineWidth=3;
+        ctx.stroke();
+
+        // Текст
+        ctx.save();
+        ctx.rotate(i*angle+angle/2);
+        ctx.textAlign="right";
+        ctx.textBaseline="middle";
+        ctx.fillStyle="white";
+        
+        let fontSize = Math.max(12, logicalCanvasSize * 0.038); 
+        ctx.font=`bold ${fontSize}px sans-serif`;
+        
+        // 0.55 - это 55% от радиуса, чтобы текст не наезжал на центр
+        const maxTextWidth = radius * 0.55; 
+        const lines = getLines(ctx, sectors[i].name, maxTextWidth);
+        
+        const lineHeight = fontSize * 1.15;
+        const totalHeight = lines.length * lineHeight;
+        let startY = -(totalHeight / 2) + (lineHeight / 2);
+
+        lines.forEach((line, index) => {
+            ctx.fillText(line, radius - 15, startY + (index * lineHeight));
+        });
+        
+        ctx.restore();
+    }
+
+    // Центр колеса
+    ctx.beginPath();
+    ctx.arc(0, 0, logicalCanvasSize * 0.08, 0, Math.PI*2); 
+    ctx.fillStyle="#111";
+    ctx.fill();
+
+    // Логотип
+    if(centerImage.complete && centerImage.naturalHeight !== 0){
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, logicalCanvasSize * 0.07, 0, Math.PI*2);
+        ctx.clip();
+        let logoSize = logicalCanvasSize * 0.14;
+        ctx.drawImage(centerImage, -logoSize/2, -logoSize/2, logoSize, logoSize);
+        ctx.restore();
+    }
+
+    // Рамка центра
+    ctx.beginPath();
+    ctx.arc(0, 0, logicalCanvasSize * 0.08, 0, Math.PI*2);
+    ctx.strokeStyle="#fff";
+    ctx.lineWidth=4;
+    ctx.stroke();
+    ctx.restore();
+}
+
+function resizeWheel(){
+    const box = canvas.parentElement;
+    const size = Math.min(box.clientWidth, box.clientHeight);
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.style.width = size + 'px';
+    canvas.style.height = size + 'px';
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    
+    logicalCanvasSize = size; 
+
+    drawWheel();
+}
+
+window.addEventListener("resize", resizeWheel);
+setTimeout(resizeWheel, 50); 
+
+function spin(){
+    if(spinning)return;
+    spinning=true;
+
+    initAudio(); 
+    if (navigator.vibrate) navigator.vibrate(50); 
+
+    document.getElementById("winner").innerHTML=""; 
+
+    const sectors=getItems();
+    const extra=Math.random()*360;
+    const total=360*8+extra;
+    const start=rotation;
+    const end=rotation+total*Math.PI/180;
+    const duration=5000;
+    const startTime=performance.now();
+
+    let lastSegmentIndex = -1;
+    let lastTickTime = 0;
+    const segmentAngle = (Math.PI * 2) / sectors.length;
+
+    function animate(time){
+        let t=(time-startTime)/duration;
+        if(t>1)t=1;
+        const ease=1-Math.pow(1-t,4);
+        rotation=start+(end-start)*ease;
+
+        let currentPointerAngle = (Math.PI * 1.5 - rotation) % (Math.PI * 2);
+        if (currentPointerAngle < 0) currentPointerAngle += Math.PI * 2;
+        let currentSegmentIndex = Math.floor(currentPointerAngle / segmentAngle);
+
+        if (currentSegmentIndex !== lastSegmentIndex) {
+            if (time - lastTickTime > 40) { 
+                playTick();
+                lastTickTime = time;
+            }
+            lastSegmentIndex = currentSegmentIndex;
+        }
+
+        drawWheel();
+
+        if(t<1){
+            requestAnimationFrame(animate);
+        }else{
+            rotation%=Math.PI*2;
+            selectWinner();
+            spinning=false;
+        }
+    }
+    requestAnimationFrame(animate);
+}
+
+function selectWinner(){
+    const sectors=getItems();
+    const angle=2*Math.PI/sectors.length;
+    let current=(Math.PI*1.5-rotation);
+    while(current<0) current+=Math.PI*2;
+    const index=Math.floor(current/angle)%sectors.length;
+
+    document.getElementById("winner").innerHTML=
+    `🏆 Победитель: <span style="color:${sectors[index].color}">${sectors[index].name}</span>`;
+
+    if (navigator.vibrate) navigator.vibrate(500); 
+    playWinSound();
+}
+
+function resetWheel(){
+    const defaultItems = [
+        ["Красный","#ef4444"],["Синий","#3b82f6"],["Зелёный","#22c55e"],
+        ["Жёлтый","#facc15"],["Фиолетовый","#a855f7"],["Оранжевый","#f97316"]
+    ];
+    itemsDiv.innerHTML="";
+    defaultItems.forEach(item=>addItem(item[0], item[1]));
+    saveItems();
+    drawWheel();
+    document.getElementById("winner").innerHTML="";
+}
+
+function toggleTheme(){
+    document.body.classList.toggle("light");
+    const isLight = document.body.classList.contains("light");
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+    document.getElementById("themeBtn").textContent = isLight ? "☀️" : "🌙";
+}
+
+const savedTheme = localStorage.getItem("theme");
+if(savedTheme === "light"){
+    document.body.classList.add("light");
+    document.getElementById("themeBtn").textContent = "☀️";
+}
+
+let focusMode = false;
+
+document.addEventListener("keydown", function(e){
+    if(e.code === "F3"){
+        e.preventDefault();
+        toggleFocus();
+    }
+    if(e.code === "Enter"){
+        e.preventDefault();
+        spin();
+    }
+});
+
+function toggleFocus(){
+    focusMode = !focusMode;
+    document.body.classList.toggle("focus-mode", focusMode);
+}
+
+</script>
+
+</body>
+</html>
