@@ -1,0 +1,31 @@
+{
+    "id": "com.kazyuzya.kazyuwheel",
+    "name": "kazyuwheel",
+    "version": "1.0.0",
+    "description": "<p>wheel fortuneg</p>",
+    "logo": "assets/appbanner.jpg",
+    "entry": "index.html",
+    "categories": [
+        "Apps"
+    ],
+    "permissions": [
+        "storage"
+    ],
+    "compatibility": [
+        "mobile",
+        "switch",
+        "web"
+    ],
+    "allowed_origins": [],
+    "developer": "Слава",
+    "license": "Third-party licenses apply",
+    "exitGame": "PLUS",
+    "fullscreen": true,
+    "hideMouseDocked": false,
+    "hideMouseUndocked": false,
+    "freshProcessOnExit": false,
+    "minBrewserVersion": "0.1.131",
+    "publishedAt": "2026-12-10T16:01:59Z",
+    "updatedAt": "2026-12-10T16:01:59Z",
+    "summary": "wheel fortune"
+}
