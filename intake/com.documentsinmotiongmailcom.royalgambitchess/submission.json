@@ -1,0 +1,16 @@
+{
+    "id": "com.documentsinmotiongmailcom.royalgambitchess",
+    "name": "Royal Gambit Chess",
+    "version": "1.0.0",
+    "owner": "b253cfe552a64f760ac71292b0c2aae6e803d2e413014bb005cc4b848718cea4",
+    "zip_sha256": "db5c1c00aca958622833db38762a51b93d45a8c7d255dd6706c1de50abcea87e",
+    "attestation": {
+        "ts": "2026-12-21T22:27:10+00:00",
+        "platforms": [
+            "switch",
+            "web"
+        ],
+        "zip_sha256": "db5c1c00aca958622833db38762a51b93d45a8c7d255dd6706c1de50abcea87e"
+    },
+    "submitted_at": "2026-12-21T22:27:10+00:00"
+}
