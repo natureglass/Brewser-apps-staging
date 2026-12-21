@@ -1,10 +1,26 @@
 {
   "id": "com.documentsinmotiongmailcom.royalgambitchess",
-  "sizeBytes": 505813,
+  "sizeBytes": 505600,
   "files": [
     "README.md",
     "assets/appbanner.jpg",
     "index.html",
-    "manifest.json"
+    "manifest.json",
+    "src/ai.js",
+    "src/audio.js",
+    "src/board.js",
+    "src/fx.js",
+    "src/game.js",
+    "src/input.js",
+    "src/main.js",
+    "src/puzzles.js",
+    "src/rules.js",
+    "src/state.js",
+    "src/style.css",
+    "src/ui-boardctl.js",
+    "src/ui-core.js",
+    "src/ui-game.js",
+    "src/ui-menu.js",
+    "src/ui-puzzle.js"
   ]
 }
