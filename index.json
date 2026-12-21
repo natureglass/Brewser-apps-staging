@@ -1,5 +1,15 @@
 [
   {
+    "id": "com.documentsinmotiongmailcom.royalgambitchess",
+    "name": "Royal Gambit Chess",
+    "version": "1.0.0",
+    "owner": "b253cfe552a64f760ac71292b0c2aae6e803d2e413014bb005cc4b848718cea4",
+    "updated_at": "2026-12-21T14:20:19Z",
+    "entry": "index.html",
+    "logo": "assets/appbanner.jpg",
+    "description": "<p><b>Royal Gambit Chess</b> is a sleek, offline chess game built from the ground up with a console-style interface and full controller support. Whether you want to challenge a smart AI, sharpen your tactics with curated puzzles, or enjoy a classic match with bold visual feedback, everything runs smoothly without an internet connection.</p>\n<p><b>Key Features</b></p>\n<ul>\n<li>\n<p><b>Console-First Controls:</b> Optimized for gamepad/controller navigation alongside touch and standard…"
+  },
+  {
     "id": "com.jorgeportoh.pokemonshowdowndev",
     "name": "pokemon-showdown-dev",
     "version": "0.2.101",
