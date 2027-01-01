@@ -1,0 +1,28 @@
+{
+  "id": "com.winsesp.hungerarena24",
+  "sizeBytes": 3390616,
+  "files": [
+    "LEEME.md",
+    "README.md",
+    "assets/appbanner.jpg",
+    "assets/screenshots/1.png",
+    "assets/screenshots/2.png",
+    "assets/screenshots/3.png",
+    "assets/screenshots/4.png",
+    "assets/screenshots/5.png",
+    "css/estilos.css",
+    "iconos/icono-192.png",
+    "iconos/icono-512.png",
+    "index.html",
+    "js/dibujo.js",
+    "js/interfaz.js",
+    "js/multijugador.js",
+    "js/nucleo.js",
+    "js/partida.js",
+    "js/simulacion.js",
+    "manifest.json",
+    "manifest.webmanifest",
+    "server.js",
+    "sw.js"
+  ]
+}

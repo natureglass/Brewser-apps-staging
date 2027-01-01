@@ -118,5 +118,15 @@
     "entry": "index.html",
     "logo": "assets/appbanner.jpg",
     "description": "<p>Phaser Compatibility Demos</p>"
+  },
+  {
+    "id": "com.winsesp.hungerarena24",
+    "name": "Hunger-Arena24",
+    "version": "1.0.0",
+    "owner": "94dd64b4b5a6c248afc71cd3ba58f283c39a05ff1a0d8442a39b6f89ab8bb6ad",
+    "updated_at": "2027-01-01T07:55:08Z",
+    "entry": "index.html",
+    "logo": "assets/appbanner.jpg",
+    "description": "<p>Adéntrate en una peligrosa arena de supervivencia donde solo un jugador puede convertirse en campeón.</p>\n<p>Explora el mapa, recoge armas y equipo, lucha contra otros jugadores y usa tu estrategia para sobrevivir.</p>\n<p>CARACTERÍSTICAS DEL JUEGO:</p>\n<ul>\n<li>Batallas de supervivencia multijugador</li>\n<li>Mapas aleatorios</li>\n<li>Colección de armas y equipo.</li>\n<li>Combate intenso jugador contra jugador</li>\n<li>Sé el último jugador en pie para ganar.</li>\n</ul>\n<p>¡Elige tu estrategia,…"
   }
 ]
